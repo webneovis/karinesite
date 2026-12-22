@@ -1,0 +1,214 @@
+/* ==================== БАЗОВІ СТИЛІ (як на сайті) ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    color: #2e2e2e;
+}
+
+/* ==================== СТОРІНКА ==================== */
+.concept-page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #fdddf5 0%, #ffb9ed 100%);
+}
+
+/* ==================== ДЕКОРАТИВНІ ПЛЯМИ (як в intro) ==================== */
+.concept-glow {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 30%;
+    background: #e03ccd;
+    filter: blur(60px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.concept-glow--top { top: 12%; left: 8%; }
+.concept-glow--bottom { bottom: 10%; right: 10%; }
+
+/* ==================== КАРТКА ==================== */
+.concept-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 600px;
+    padding: 56px 48px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid #62297d;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(90, 29, 83, 0.18);
+    animation: cardRise 0.7s ease both;
+}
+
+@keyframes cardRise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== ІКОНКА ==================== */
+.concept-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5a1d53 0%, #e03ccd 100%);
+    box-shadow: 0 10px 30px rgba(90, 29, 83, 0.3);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.concept-icon i { font-size: 30px; color: #fff; }
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ==================== БЕЙДЖ ==================== */
+.concept-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #5a1d53;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(90, 29, 83, 0.25);
+    border-radius: 15px;
+}
+
+/* ==================== ТЕКСТ ==================== */
+.concept-title {
+    font-family: "EB Garamond", serif;
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #2e2e2e;
+    margin: 0 0 10px;
+}
+
+.concept-title__accent {
+    font-family: "EB Garamond", serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #5a1d53;
+}
+
+.concept-divider {
+    width: 80px;
+    height: 3px;
+    margin: 20px auto;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #5a1d53 0%, #e03ccd 100%);
+}
+
+.concept-text {
+    font-size: 18px;
+    line-height: 1.85em;
+    color: #2e2e2e;
+    margin: 0 auto 20px;
+    max-width: 550px;
+}
+
+.concept-subtext {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #5a1d53;
+    font-weight: 600;
+    margin: 0 auto 10px;
+    max-width: 550px;
+}
+
+/* ==================== КНОПКИ (стиль .button з сайту) ==================== */
+.concept-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 50px;
+    padding: 13px 32px;
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1.2px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #5a1d53 0%, #e03ccd 100%);
+    transition: background 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.button::before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: -80%;
+    width: 40%;
+    height: 240%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: rotate(25deg);
+    animation: shine 3.5s infinite;
+}
+
+@keyframes shine {
+    0% { left: -80%; }
+    30% { left: 150%; }
+    100% { left: 150%; }
+}
+
+.button:hover {
+    background: linear-gradient(135deg, #e03ccd 0%, #5a1d53 100%);
+}
+
+.button--ghost {
+    color: #5a1d53;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1.5px solid #5a1d53;
+}
+
+.button--ghost::before { display: none; }
+
+.button--ghost:hover {
+    background: linear-gradient(135deg, #5a1d53 0%, #e03ccd 100%);
+    color: #fff;
+}
+
+/* ==================== АДАПТИВНІСТЬ ==================== */
+@media (max-width: 640px) {
+    .concept-card { padding: 40px 24px; border-radius: 24px; }
+    .concept-title { font-size: 32px; }
+    .concept-text { font-size: 16px; line-height: 1.7; }
+    .concept-subtext { font-size: 15px; }
+    .concept-actions { flex-direction: column; }
+    .button { width: 100%; }
+}
+
+@media (max-width: 380px) {
+    .concept-card { padding: 32px 18px; }
+    .concept-icon { width: 64px; height: 64px; }
+    .concept-icon i { font-size: 24px; }
+    .concept-title { font-size: 27px; }
+}
